@@ -1453,3 +1453,55 @@ input, select, textarea { border-radius: var(--radius-sm); }
   .artist-top { grid-template-columns: 1fr; }
   .artist-top .artist-book { grid-column: 1; grid-row: 4; justify-self: start; margin-top: 0.75rem; }
 }
+
+/* =====================================================================
+   Neon: the shop's turquoise and pink signs. Glow uses drop-shadow on each
+   word box (not text-shadow) so the reveal's overflow clipping can't cut it.
+   ===================================================================== */
+:root { --neon-teal: 63, 244, 230; --neon-pink: 255, 45, 110; }
+[data-neon] { --n1: rgba(var(--neon-teal), 0.95); --n2: rgba(var(--neon-teal), 0.45); }
+[data-neon] .ink, [data-neon] .flamingo-glow { --n1: rgba(var(--neon-pink), 0.95); --n2: rgba(var(--neon-pink), 0.55); }
+.is-lit .split-word, .is-lit .flamingo-glow {
+  --neon-filter: drop-shadow(0 0 0.035em var(--n1)) drop-shadow(0 0 0.16em var(--n2));
+  filter: var(--neon-filter);
+  animation: neon-on 1.2s both;
+}
+/* Thin shapes catch less glow than thick letters, so the flamingo gets more */
+.is-lit .flamingo-glow { --neon-filter: drop-shadow(0 0 0.02em var(--n1)) drop-shadow(0 0 0.07em var(--n1)) drop-shadow(0 0 0.22em var(--n2)); }
+@keyframes neon-on {
+  0%, 9%, 19%, 27% { filter: none; animation-timing-function: steps(1, end); }
+  5%, 14%, 23%, 100% { filter: var(--neon-filter); animation-timing-function: steps(1, end); }
+}
+
+/* Hero: flamingo lives in a glow wrapper (a mask would clip its own glow) */
+.hero-wordmark .flamingo-glow { display: inline-block; vertical-align: top; margin-top: -0.23em; }
+.hero-wordmark .flamingo-glow .flamingo { vertical-align: top; margin-top: 0; }
+
+/* "Step inside": a neon-lit room */
+.inside {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(55% 60% at 0% 0%, rgba(var(--neon-pink), 0.16), transparent 70%),
+    radial-gradient(55% 60% at 100% 100%, rgba(var(--neon-teal), 0.14), transparent 70%),
+    var(--ink);
+}
+.inside::before {
+  content: ''; position: absolute; top: 0; left: 6%; right: 6%; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, rgb(var(--neon-pink)), rgb(var(--neon-teal)));
+  box-shadow: 0 0 12px rgba(var(--neon-pink), 0.7), 0 0 30px rgba(var(--neon-teal), 0.45);
+}
+.inside h2 em.serif { color: #c8fbf6; }
+.inside .shop-reel img:nth-child(odd) { box-shadow: 0 0 0 1px rgba(var(--neon-teal), 0.35), 0 18px 50px -18px rgba(var(--neon-teal), 0.55); }
+.inside .shop-reel img:nth-child(even) { box-shadow: 0 0 0 1px rgba(var(--neon-pink), 0.35), 0 18px 50px -18px rgba(var(--neon-pink), 0.55); }
+
+/* "Ready for new ink?": outlined letters become turquoise tubes, pink on hover */
+.big-cta-outline.is-lit, .big-cta-outline.is-lit .split-char { -webkit-text-stroke-color: #c8fbf6; }
+.big-cta-link:hover .big-cta-outline.is-lit { --n1: rgba(var(--neon-pink), 0.95); --n2: rgba(var(--neon-pink), 0.55); }
+.big-cta-link:hover .big-cta-outline.is-lit .split-char { -webkit-text-stroke-color: var(--pink); }
+
+/* Book now button glows like a sign */
+.nav-cta { box-shadow: 0 0 18px rgba(var(--neon-pink), 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-lit .split-word, .is-lit .flamingo-glow { animation: none; }
+}

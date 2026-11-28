@@ -671,12 +671,27 @@
     footer.appendChild(mark);
   }
 
+  // ---------- Neon: [data-neon] text switches on like a sign once it's revealed ----------
+  // The glow waits until the letters have finished rising, because the reveal
+  // animation clips each word and would cut the glow off mid-flicker.
+  function initNeon() {
+    document.querySelectorAll('[data-neon]').forEach(function (el) {
+      var light = function () { el.classList.add('is-lit'); };
+      if (reduceMotion) { light(); return; }
+      onceInView(el, function () {
+        var wait = el.closest('[data-after-intro]') ? whenIntroDone : function (fn) { fn(); };
+        wait(function () { setTimeout(light, 1100); });
+      });
+    });
+  }
+
   function init() {
     initFooterWordmark();
     initPreloader();
     initPageTransitions();
     initHeader();
     initReveals();
+    initNeon();
     initCounters();
     initMarquees();
     initSpin();
