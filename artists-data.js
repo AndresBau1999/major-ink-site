@@ -29,28 +29,6 @@ const ARTISTS = [
     ]
   },
   {
-    slug: 'nyah',
-    name: 'Nyah',
-    role: 'Fine line & illustrative',
-    bio: "Nyah is a licensed South Florida tattoo artist at Major Ink Studios 2. Her work leans fine line and illustrative, from delicate botanicals and animals to soft color pieces, plus her own flash designs. Outside the chair she paints bodies, does henna, and runs her own clothing line, Dose of Creativity.",
-    portrait: null,
-    photos: [
-      'images/artists/nyah/1.jpg', 'images/artists/nyah/2.jpg', 'images/artists/nyah/3.jpg', 'images/artists/nyah/4.jpg',
-      'images/artists/nyah/5.jpg', 'images/artists/nyah/6.jpg', 'images/artists/nyah/7.jpg', 'images/artists/nyah/8.jpg'
-    ]
-  },
-  {
-    slug: 'veronika',
-    name: 'Veronika',
-    role: 'Watercolor color work & florals',
-    bio: "Veronika is a visual artist and tattoo artist who makes art with meaning, intention and love. Inspired by life in Mexico and Europe, she's known for bright, watercolor-style color: flamingos, phoenixes, florals and fairies, plus clean black and grey and cover-ups. She also paints and sells her artwork under Bohemika Art.",
-    portrait: null,
-    photos: [
-      'images/artists/veronika/1.jpg', 'images/artists/veronika/2.jpg', 'images/artists/veronika/3.jpg', 'images/artists/veronika/4.jpg',
-      'images/artists/veronika/5.jpg', 'images/artists/veronika/6.jpg', 'images/artists/veronika/7.jpg', 'images/artists/veronika/8.jpg'
-    ]
-  },
-  {
     slug: 'jessi',
     name: 'Jessi',
     role: 'Illustrative color & red-and-black',
@@ -59,17 +37,6 @@ const ARTISTS = [
     photos: [
       'images/artists/jessi/1.jpg', 'images/artists/jessi/2.jpg', 'images/artists/jessi/3.jpg', 'images/artists/jessi/4.jpg',
       'images/artists/jessi/5.jpg', 'images/artists/jessi/6.jpg', 'images/artists/jessi/7.jpg', 'images/artists/jessi/8.jpg'
-    ]
-  },
-  {
-    slug: 'batu',
-    name: 'Batu',
-    role: 'Portraits & black and grey realism',
-    bio: "Batu Celik is a Turkish-American artist specializing in portraits, black and grey realism and fine line. He's known for lifelike pet and people portraits and detailed realism sleeves, with pieces that nod to his roots, like Istanbul's Galata Tower.",
-    portrait: null,
-    photos: [
-      'images/artists/batu/1.jpg', 'images/artists/batu/2.jpg', 'images/artists/batu/3.jpg', 'images/artists/batu/4.jpg',
-      'images/artists/batu/5.jpg', 'images/artists/batu/6.jpg', 'images/artists/batu/7.jpg', 'images/artists/batu/8.jpg'
     ]
   },
   {
