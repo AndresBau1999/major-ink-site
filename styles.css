@@ -1505,3 +1505,25 @@ input, select, textarea { border-radius: var(--radius-sm); }
 @media (prefers-reduced-motion: reduce) {
   .is-lit .split-word, .is-lit .flamingo-glow { animation: none; }
 }
+
+/* ---------- Videos ---------- */
+/* Home: shop footage behind the neon title, dimmed so the sign still pops */
+.hero-video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; pointer-events: none; }
+.hero-shade {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.7) 0%, rgba(10, 10, 11, 0.25) 35%, rgba(10, 10, 11, 0.35) 65%, rgba(10, 10, 11, 0.9) 100%);
+}
+/* A moving tile inside a photo row, sized like the photos */
+.shop-reel .reel-video {
+  flex: 0 0 auto; width: clamp(240px, 26vw, 360px); aspect-ratio: 3 / 4; object-fit: cover;
+  border-radius: var(--radius-sm); background: var(--ink-3); scroll-snap-align: start; display: block;
+}
+.shop-reel .reel-video:nth-child(odd) { margin-top: 2.5rem; }
+.inside .shop-reel .reel-video { box-shadow: 0 0 0 1px rgba(var(--neon-teal), 0.35), 0 18px 50px -18px rgba(var(--neon-teal), 0.55); }
+/* Full videos with sound and a play button */
+.video-feature { border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--line); }
+.video-feature video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+@media (max-width: 860px) {
+  .shop-reel .reel-video { width: 66vw; }
+  .shop-reel .reel-video:nth-child(odd) { margin-top: 1.25rem; }
+}

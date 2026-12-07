@@ -671,6 +671,33 @@
     footer.appendChild(mark);
   }
 
+  // ---------- Silent looping clips: load only when near the screen, pause when off ----------
+  // Saves data: nothing downloads until the clip is about to be seen. Clips marked
+  // data-desktop-only stay as their poster photo on phones. With reduced motion
+  // or the browser's data saver on, every clip stays a still photo.
+  function initLoopVideos() {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var wide = window.matchMedia('(min-width: 861px)').matches;
+    var videos = document.querySelectorAll('video[data-loop-video]');
+    if (!videos.length || reduceMotion || saveData || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var v = entry.target;
+        if (entry.isIntersecting) {
+          if (!v.getAttribute('src')) v.src = v.getAttribute('data-src');
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (v.getAttribute('src')) {
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+    videos.forEach(function (v) {
+      if (v.hasAttribute('data-desktop-only') && !wide) return;
+      io.observe(v);
+    });
+  }
+
   // ---------- Neon: [data-neon] text switches on like a sign once it's revealed ----------
   // The glow waits until the letters have finished rising, because the reveal
   // animation clips each word and would cut the glow off mid-flicker.
@@ -692,6 +719,7 @@
     initHeader();
     initReveals();
     initNeon();
+    initLoopVideos();
     initCounters();
     initMarquees();
     initSpin();
